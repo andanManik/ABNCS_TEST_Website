@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABN Consultancy – Brand Guidelines</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* ── PRIMARY PALETTE ── */
+      --brand-primary:       #0A2E5A;   /* Deep Navy – main brand */
+      --brand-primary-light: #1A4A8A;   /* Lighter Navy */
+      --brand-primary-dark:  #071D3A;   /* Darker Navy */
+
+      /* ── ACCENT PALETTE ── */
+      --brand-accent:        #F4A41B;   /* Amber/Gold – CTA, highlights */
+      --brand-accent-light:  #F7BE5A;   /* Light Amber */
+      --brand-accent-dark:   #C07C0A;   /* Dark Amber */
+
+      /* ── NEUTRAL PALETTE ── */
+      --neutral-100: #FFFFFF;
+      --neutral-200: #F5F7FA;
+      --neutral-300: #E8ECF2;
+      --neutral-400: #C8D0DC;
+      --neutral-500: #8A97A8;
+      --neutral-600: #5A6678;
+      --neutral-700: #3A4455;
+      --neutral-800: #1E2530;
+      --neutral-900: #0D1117;
+
+      /* ── SEMANTIC ── */
+      --color-success: #22C55E;
+      --color-warning: #F59E0B;
+      --color-error:   #EF4444;
+      --color-info:    #3B82F6;
+
+      /* ── TYPOGRAPHY ── */
+      --font-heading: 'Poppins', sans-serif;
+      --font-body:    'Roboto', sans-serif;
+
+      /* ── SPACING ── */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+      --space-8: 64px;
+      --space-9: 96px;
+
+      /* ── RADIUS ── */
+      --radius-sm:  4px;
+      --radius-md:  8px;
+      --radius-lg:  16px;
+      --radius-xl:  24px;
+      --radius-full: 9999px;
+
+      /* ── SHADOWS ── */
+      --shadow-sm:  0 1px 3px rgba(10,46,90,0.08);
+      --shadow-md:  0 4px 16px rgba(10,46,90,0.12);
+      --shadow-lg:  0 12px 40px rgba(10,46,90,0.16);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--neutral-200);
+      color: var(--neutral-800);
+      line-height: 1.6;
+    }
+
+    /* ─── PAGE HEADER ─── */
+    .page-header {
+      background: var(--brand-primary);
+      color: #fff;
+      padding: 60px 48px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::after {
+      content: '';
+      position: absolute;
+      right: -80px; top: -80px;
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      opacity: 0.08;
+    }
+    .page-header h1 {
+      font-family: var(--font-heading);
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .page-header p {
+      margin-top: 8px;
+      opacity: 0.7;
+      font-size: 16px;
+    }
+    .version-badge {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 4px 12px;
+      background: var(--brand-accent);
+      color: var(--neutral-900);
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font-heading);
+    }
+
+    /* ─── LAYOUT ─── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+    .section { padding: 56px 0 32px; }
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--brand-accent-dark);
+      margin-bottom: 8px;
+    }
+    .section-heading {
+      font-family: var(--font-heading);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--brand-primary);
+      margin-bottom: 32px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--brand-accent);
+      display: inline-block;
+    }
+
+    /* ─── COLOR SWATCHES ─── */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .color-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      background: #fff;
+    }
+    .color-swatch {
+      height: 90px;
+      width: 100%;
+    }
+    .color-info {
+      padding: 10px 12px;
+    }
+    .color-name {
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--neutral-700);
+    }
+    .color-hex {
+      font-size: 11px;
+      color: var(--neutral-500);
+      margin-top: 2px;
+      font-family: monospace;
+    }
+    .color-usage {
+      font-size: 10px;
+      color: var(--neutral-500);
+      margin-top: 4px;
+    }
+
+    /* ─── TYPOGRAPHY ─── */
+    .type-sample-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .type-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--neutral-500);
+      margin-bottom: 6px;
+      font-family: var(--font-heading);
+    }
+    .type-meta {
+      font-size: 11px;
+      color: var(--neutral-400);
+      margin-top: 6px;
+      font-family: monospace;
+    }
+
+    /* ─── SCALE TABLE ─── */
+    .scale-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); margin-bottom: 32px; }
+    .scale-table th { background: var(--brand-primary); color: #fff; padding: 12px 16px; text-align: left; font-family: var(--font-heading); font-size: 12px; font-weight: 600; letter-spacing: 1px; }
+    .scale-table td { padding: 14px 16px; border-bottom: 1px solid var(--neutral-300); font-size: 13px; }
+    .scale-table tr:last-child td { border-bottom: none; }
+    .scale-table tr:hover td { background: var(--neutral-200); }
+    .token-tag { display: inline-block; background: var(--neutral-200); border-radius: 4px; padding: 2px 7px; font-family: monospace; font-size: 11px; color: var(--brand-primary); }
+
+    /* ─── SPACING ─── */
+    .spacing-grid { display: flex; flex-direction: column; gap: 8px; background: #fff; border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm); margin-bottom: 32px; }
+    .spacing-row { display: flex; align-items: center; gap: 16px; }
+    .spacing-visual { background: var(--brand-accent); height: 16px; border-radius: 3px; min-width: 4px; }
+    .spacing-label { font-size: 12px; color: var(--neutral-600); font-family: var(--font-heading); min-width: 90px; }
+    .spacing-value { font-size: 11px; color: var(--neutral-500); font-family: monospace; }
+
+    /* ─── RADIUS ─── */
+    .radius-grid { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; }
+    .radius-card { background: #fff; box-shadow: var(--shadow-sm); padding: 24px; min-width: 120px; text-align: center; }
+    .radius-box { width: 64px; height: 64px; background: var(--brand-primary); margin: 0 auto 10px; }
+    .radius-name { font-size: 12px; font-weight: 600; font-family: var(--font-heading); color: var(--neutral-700); }
+    .radius-val  { font-size: 11px; color: var(--neutral-500); font-family: monospace; }
+
+    /* ─── SHADOWS ─── */
+    .shadow-grid { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 32px; }
+    .shadow-card { background: #fff; padding: 24px 28px; border-radius: var(--radius-md); min-width: 180px; text-align: center; }
+    .shadow-box { width: 80px; height: 56px; background: #fff; border-radius: var(--radius-md); margin: 0 auto 12px; }
+    .shadow-name { font-size: 12px; font-weight: 600; font-family: var(--font-heading); color: var(--neutral-700); }
+    .shadow-val  { font-size: 10px; color: var(--neutral-500); font-family: monospace; margin-top: 4px; }
+
+    /* ─── BUTTONS ─── */
+    .btn-showcase { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 32px; }
+    .btn { font-family: var(--font-heading); font-weight: 600; font-size: 14px; padding: 10px 24px; border-radius: var(--radius-md); border: none; cursor: pointer; letter-spacing: 0.3px; transition: all 0.2s; text-decoration: none; display: inline-block; }
+    .btn-primary   { background: var(--brand-primary); color: #fff; }
+    .btn-accent    { background: var(--brand-accent); color: var(--neutral-900); }
+    .btn-outline   { background: transparent; color: var(--brand-primary); border: 2px solid var(--brand-primary); }
+    .btn-ghost     { background: transparent; color: var(--brand-primary); }
+    .btn-sm        { font-size: 12px; padding: 7px 16px; }
+    .btn-lg        { font-size: 16px; padding: 14px 32px; }
+
+    /* ─── CODE BLOCK ─── */
+    pre {
+      background: var(--neutral-800);
+      color: #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      font-size: 12px;
+      line-height: 1.8;
+      overflow-x: auto;
+      margin-bottom: 32px;
+    }
+    pre .c  { color: #718096; }
+    pre .k  { color: #90cdf4; }
+    pre .v  { color: #f6e05e; }
+    pre .p  { color: #a0aec0; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      margin-top: 64px;
+      background: var(--brand-primary-dark);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      font-family: var(--font-heading);
+    }
+  </style>
+</head>
+<body>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;">
+      <div style="width:44px;height:44px;background:var(--brand-accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-weight:800;font-size:18px;color:var(--neutral-900);">A</div>
+      <span style="font-family:var(--font-heading);font-weight:700;font-size:18px;opacity:0.8;">ABN Consultancy</span>
+    </div>
+    <h1>Brand Guidelines</h1>
+    <p>Official design system — colors, typography, spacing, components & tokens</p>
+    <span class="version-badge">v1.0 · 2025</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- 1. COLOR PALETTE                            -->
+  <!-- ─────────────────────────────────────────── -->
+  <div class="section">
+    <p class="section-title">Design System</p>
+    <h2 class="section-heading">Color Palette</h2>
+
+    <p class="section-title" style="margin-bottom:12px;">Primary Colors</p>
+    <div class="color-grid">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#071D3A;"></div>
+        <div class="color-info">
+          <div class="color-name">Primary Dark</div>
+          <div class="color-hex">#071D3A</div>
+          <div class="color-usage">Backgrounds, footers</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#0A2E5A;"></div>
+        <div class="color-info">
+          <div class="color-name">Primary</div>
+          <div class="color-hex">#0A2E5A</div>
+          <div class="color-usage">Headers, navbars, main UI</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#1A4A8A;"></div>
+        <div class="color-info">
+          <div class="color-name">Primary Light</div>
+          <div class="color-hex">#1A4A8A</div>
+          <div class="color-usage">Hover states, links</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#2A6CC4;"></div>
+        <div class="color-info">
+          <div class="color-name">Primary Tint</div>
+          <div class="color-hex">#2A6CC4</div>
+          <div class="color-usage">Active states, icons</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="section-title" style="margin-bottom:12px;">Accent Colors</p>
+    <div class="color-grid">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#C07C0A;"></div>
+        <div class="color-info">
+          <div class="color-name">Accent Dark</div>
+          <div class="color-hex">#C07C0A</div>
+          <div class="color-usage">Pressed/active CTA</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#F4A41B;"></div>
+        <div class="color-info">
+          <div class="color-name">Accent</div>
+          <div class="color-hex">#F4A41B</div>
+          <div class="color-usage">CTA buttons, highlights</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#F7BE5A;"></div>
+        <div class="color-info">
+          <div class="color-name">Accent Light</div>
+          <div class="color-hex">#F7BE5A</div>
+          <div class="color-usage">Badges, tags, hover</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#FEF3DC;"></div>
+        <div class="color-info">
+          <div class="color-name">Accent Tint</div>
+          <div class="color-hex">#FEF3DC</div>
+          <div class="color-usage">Backgrounds, alerts</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="section-title" style="margin-bottom:12px;">Neutrals</p>
+    <div class="color-grid" style="grid-template-columns: repeat(auto-fill, minmax(110px,1fr));">
+      <div class="color-card"><div class="color-swatch" style="background:#FFFFFF;border:1px solid #eee;"></div><div class="color-info"><div class="color-name">White</div><div class="color-hex">#FFFFFF</div></div></div>
+      <div class="color-card"><div class="color-swatch" style="background:#F5F7FA;"></div><div class="color-info"><div class="color-name">Gray 100</div><div class="color-hex">#F5F7FA</div></div></div>
+      <div class="color-card"><div class="color-swatch" style="background:#E8ECF2;"></div><div class="color-info"><div class="color-name">Gray 200</div><div class="color-hex">#E8ECF2</div></div></div>
+      <div class="color-card"><div class="color-swatch" style="background:#C8D0DC;"></div><div class="color-info"><div class="color-name">Gray 300</div><div class="color-hex">#C8D0DC</div></div></div>
+      <div class="color-card"><div class="color-swatch" style="background:#8A97A8;"></div><div class="color-info"><div class="color-name">Gray 400</div><div class="color-hex">#8A97A8</div></div></div>
+      <div class="color-card"><div class="color-swatch" style="background:#5A6678;"></div><div class="color-info"><div class="color-name">Gray 500</div><div class="color-hex">#5A6678</div></div></div>
+      <div class="color-card"><div class="color-swatch" style="background:#3A4455;"></div><div class="color-info"><div class="color-name">Gray 600</div><div class="color-hex">#3A4455</div></div></div>
+      <div class="color-card"><div class="color-swatch" style="background:#1E2530;"></div><div class="color-info"><div class="color-name">Gray 800</div><div class="color-hex">#1E2530</div></div></div>
+    </div>
+
+    <p class="section-title" style="margin-bottom:12px;">Semantic Colors</p>
+    <div class="color-grid">
+      <div class="color-card"><div class="color-swatch" style="background:#22C55E;"></div><div class="color-info"><div class="color-name">Success</div><div class="color-hex">#22C55E</div><div class="color-usage">Confirmations, completed</div></div></div>
+      <div class="color-card"><div class="color-swatch" style="background:#F59E0B;"></div><div class="color-info"><div class="color-name">Warning</div><div class="color-hex">#F59E0B</div><div class="color-usage">Alerts, notices</div></div></div>
+      <div class="color-card"><div class="color-swatch" style="background:#EF4444;"></div><div class="color-info"><div class="color-name">Error</div><div class="color-hex">#EF4444</div><div class="color-usage">Errors, destructive</div></div></div>
+      <div class="color-card"><div class="color-swatch" style="background:#3B82F6;"></div><div class="color-info"><div class="color-name">Info</div><div class="color-hex">#3B82F6</div><div class="color-usage">Informational messages</div></div></div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- 2. TYPOGRAPHY                               -->
+  <!-- ─────────────────────────────────────────── -->
+  <div class="section">
+    <p class="section-title">Design System</p>
+    <h2 class="section-heading">Typography</h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px;">
+      <div class="type-sample-card">
+        <div class="type-label">Primary Font – Headings</div>
+        <div style="font-family:'Poppins',sans-serif;font-size:28px;font-weight:700;color:var(--brand-primary);line-height:1.2;">Poppins</div>
+        <div style="font-family:'Poppins',sans-serif;font-size:14px;color:var(--neutral-600);margin-top:8px;">ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz 0123456789</div>
+        <div class="type-meta">font-family: 'Poppins', sans-serif · Weights: 300 400 500 600 700 800</div>
+      </div>
+      <div class="type-sample-card">
+        <div class="type-label">Secondary Font – Body</div>
+        <div style="font-family:'Roboto',sans-serif;font-size:28px;font-weight:400;color:var(--brand-primary);line-height:1.2;">Roboto</div>
+        <div style="font-family:'Roboto',sans-serif;font-size:14px;color:var(--neutral-600);margin-top:8px;">ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz 0123456789</div>
+        <div class="type-meta">font-family: 'Roboto', sans-serif · Weights: 300 400 500 700</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-heading);font-size:16px;font-weight:600;color:var(--brand-primary);margin-bottom:16px;">Type Scale</h3>
+    <table class="scale-table">
+      <thead>
+        <tr>
+          <th>Token</th>
+          <th>Size</th>
+          <th>Line Height</th>
+          <th>Weight</th>
+          <th>Font</th>
+          <th>Usage</th>
+          <th>Preview</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="token-tag">--text-display</span></td>
+          <td>56px / 3.5rem</td>
+          <td>1.1</td>
+          <td>800</td>
+          <td>Poppins</td>
+          <td>Hero headings</td>
+          <td><span style="font-family:'Poppins',sans-serif;font-size:28px;font-weight:800;color:var(--brand-primary);">Hero</span></td>
+        </tr>
+        <tr>
+          <td><span class="token-tag">--text-h1</span></td>
+          <td>40px / 2.5rem</td>
+          <td>1.2</td>
+          <td>700</td>
+          <td>Poppins</td>
+          <td>Page titles</td>
+          <td><span style="font-family:'Poppins',sans-serif;font-size:22px;font-weight:700;color:var(--brand-primary);">Page Title</span></td>
+        </tr>
+        <tr>
+          <td><span class="token-tag">--text-h2</span></td>
+          <td>32px / 2rem</td>
+          <td>1.3</td>
+          <td>700</td>
+          <td>Poppins</td>
+          <td>Section headings</td>
+          <td><span style="font-family:'Poppins',sans-serif;font-size:18px;font-weight:700;color:var(--brand-primary);">Section Heading</span></td>
+        </tr>
+        <tr>
+          <td><span class="token-tag">--text-h3</span></td>
+          <td>24px / 1.5rem</td>
+          <td>1.35</td>
+          <td>600</td>
+          <td>Poppins</td>
+          <td>Card titles</td>
+          <td><span style="font-family:'Poppins',sans-serif;font-size:16px;font-weight:600;color:var(--brand-primary);">Card Title</span></td>
+        </tr>
+        <tr>
+          <td><span class="token-tag">--text-h4</span></td>
+          <td>20px / 1.25rem</td>
+          <td>1.4</td>
+          <td>600</td>
+          <td>Poppins</td>
+          <td>Sub-headings</td>
+          <td><span style="font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;color:var(--brand-primary);">Sub-heading</span></td>
+        </tr>
+        <tr>
+          <td><span class="token-tag">--text-body-lg</span></td>
+          <td>18px / 1.125rem</td>
+          <td>1.6</td>
+          <td>400</td>
+          <td>Roboto</td>
+          <td>Lead / intro text</td>
+          <td><span style="font-family:'Roboto',sans-serif;font-size:14px;color:var(--neutral-700);">Lead paragraph text</span></td>
+        </tr>
+        <tr>
+          <td><span class="token-tag">--text-body</span></td>
+          <td>16px / 1rem</td>
+          <td>1.6</td>
+          <td>400</td>
+          <td>Roboto</td>
+          <td>Default body</td>
+          <td><span style="font-family:'Roboto',sans-serif;font-size:13px;color:var(--neutral-700);">Default body text</span></td>
+        </tr>
+        <tr>
+          <td><span class="token-tag">--text-body-sm</span></td>
+          <td>14px / 0.875rem</td>
+          <td>1.5</td>
+          <td>400</td>
+          <td>Roboto</td>
+          <td>Secondary text</td>
+          <td><span style="font-family:'Roboto',sans-serif;font-size:12px;color:var(--neutral-600);">Secondary text</span></td>
+        </tr>
+        <tr>
+          <td><span class="token-tag">--text-caption</span></td>
+          <td>12px / 0.75rem</td>
+          <td>1.4</td>
+          <td>400</td>
+          <td>Roboto</td>
+          <td>Captions, metadata</td>
+          <td><span style="font-family:'Roboto',sans-serif;font-size:11px;color:var(--neutral-500);">Caption text</span></td>
+        </tr>
+        <tr>
+          <td><span class="token-tag">--text-label</span></td>
+          <td>11px / 0.688rem</td>
+          <td>1.2</td>
+          <td>700</td>
+          <td>Poppins</td>
+          <td>Labels, tags, overlines</td>
+          <td><span style="font-family:'Poppins',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--brand-accent-dark);">LABEL TAG</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- 3. SPACING                                  -->
+  <!-- ─────────────────────────────────────────── -->
+  <div class="section">
+    <p class="section-title">Design System</p>
+    <h2 class="section-heading">Spacing Scale</h2>
+    <div class="spacing-grid">
+      <div class="spacing-row"><span class="spacing-label">--space-1</span><div class="spacing-visual" style="width:4px;"></div><span class="spacing-value">4px</span></div>
+      <div class="spacing-row"><span class="spacing-label">--space-2</span><div class="spacing-visual" style="width:8px;"></div><span class="spacing-value">8px</span></div>
+      <div class="spacing-row"><span class="spacing-label">--space-3</span><div class="spacing-visual" style="width:12px;"></div><span class="spacing-value">12px</span></div>
+      <div class="spacing-row"><span class="spacing-label">--space-4</span><div class="spacing-visual" style="width:16px;"></div><span class="spacing-value">16px</span></div>
+      <div class="spacing-row"><span class="spacing-label">--space-5</span><div class="spacing-visual" style="width:24px;"></div><span class="spacing-value">24px</span></div>
+      <div class="spacing-row"><span class="spacing-label">--space-6</span><div class="spacing-visual" style="width:32px;"></div><span class="spacing-value">32px</span></div>
+      <div class="spacing-row"><span class="spacing-label">--space-7</span><div class="spacing-visual" style="width:48px;"></div><span class="spacing-value">48px</span></div>
+      <div class="spacing-row"><span class="spacing-label">--space-8</span><div class="spacing-visual" style="width:64px;"></div><span class="spacing-value">64px</span></div>
+      <div class="spacing-row"><span class="spacing-label">--space-9</span><div class="spacing-visual" style="width:96px;"></div><span class="spacing-value">96px</span></div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- 4. BORDER RADIUS                            -->
+  <!-- ─────────────────────────────────────────── -->
+  <div class="section">
+    <p class="section-title">Design System</p>
+    <h2 class="section-heading">Border Radius</h2>
+    <div class="radius-grid">
+      <div class="radius-card" style="border-radius:var(--radius-md);">
+        <div class="radius-box" style="border-radius:4px;"></div>
+        <div class="radius-name">sm</div>
+        <div class="radius-val">4px</div>
+      </div>
+      <div class="radius-card" style="border-radius:var(--radius-md);">
+        <div class="radius-box" style="border-radius:8px;"></div>
+        <div class="radius-name">md</div>
+        <div class="radius-val">8px</div>
+      </div>
+      <div class="radius-card" style="border-radius:var(--radius-md);">
+        <div class="radius-box" style="border-radius:16px;"></div>
+        <div class="radius-name">lg</div>
+        <div class="radius-val">16px</div>
+      </div>
+      <div class="radius-card" style="border-radius:var(--radius-md);">
+        <div class="radius-box" style="border-radius:24px;"></div>
+        <div class="radius-name">xl</div>
+        <div class="radius-val">24px</div>
+      </div>
+      <div class="radius-card" style="border-radius:var(--radius-md);">
+        <div class="radius-box" style="border-radius:9999px;width:56px;height:56px;"></div>
+        <div class="radius-name">full</div>
+        <div class="radius-val">9999px</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- 5. SHADOWS                                  -->
+  <!-- ─────────────────────────────────────────── -->
+  <div class="section">
+    <p class="section-title">Design System</p>
+    <h2 class="section-heading">Shadows</h2>
+    <div class="shadow-grid">
+      <div class="shadow-card" style="border-radius:var(--radius-md);">
+        <div class="shadow-box" style="box-shadow:0 1px 3px rgba(10,46,90,0.08);border-radius:var(--radius-md);"></div>
+        <div class="shadow-name">sm</div>
+        <div class="shadow-val">0 1px 3px rgba(10,46,90,0.08)</div>
+      </div>
+      <div class="shadow-card" style="border-radius:var(--radius-md);">
+        <div class="shadow-box" style="box-shadow:0 4px 16px rgba(10,46,90,0.12);border-radius:var(--radius-md);"></div>
+        <div class="shadow-name">md</div>
+        <div class="shadow-val">0 4px 16px rgba(10,46,90,0.12)</div>
+      </div>
+      <div class="shadow-card" style="border-radius:var(--radius-md);">
+        <div class="shadow-box" style="box-shadow:0 12px 40px rgba(10,46,90,0.16);border-radius:var(--radius-md);"></div>
+        <div class="shadow-name">lg</div>
+        <div class="shadow-val">0 12px 40px rgba(10,46,90,0.16)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- 6. BUTTON VARIANTS                          -->
+  <!-- ─────────────────────────────────────────── -->
+  <div class="section">
+    <p class="section-title">Components</p>
+    <h2 class="section-heading">Button Variants</h2>
+    <div class="btn-showcase">
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-accent">Accent / CTA</button>
+      <button class="btn btn-outline">Outline</button>
+      <button class="btn btn-ghost">Ghost</button>
+    </div>
+    <div class="btn-showcase">
+      <button class="btn btn-primary btn-sm">Small</button>
+      <button class="btn btn-primary">Default</button>
+      <button class="btn btn-primary btn-lg">Large</button>
+    </div>
+    <div class="btn-showcase" style="margin-top:8px;">
+      <button class="btn btn-primary" style="opacity:0.45;cursor:not-allowed;">Disabled</button>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- 7. CSS DESIGN TOKENS (copy-paste ready)     -->
+  <!-- ─────────────────────────────────────────── -->
+  <div class="section">
+    <p class="section-title">Developer Assets</p>
+    <h2 class="section-heading">CSS Design Tokens</h2>
+    <pre>
+<span class="c">/* =============================================
+   ABN Consultancy – CSS Design Tokens
+   Copy this :root block into your project
+   ============================================= */</span>
+
+<span class="k">:root</span> <span class="p">{</span>
+
+  <span class="c">/* Primary Palette */</span>
+  <span class="k">--brand-primary</span><span class="p">:</span>       <span class="v">#0A2E5A</span><span class="p">;</span>
+  <span class="k">--brand-primary-light</span><span class="p">:</span> <span class="v">#1A4A8A</span><span class="p">;</span>
+  <span class="k">--brand-primary-dark</span><span class="p">:</span>  <span class="v">#071D3A</span><span class="p">;</span>
+  <span class="k">--brand-primary-tint</span><span class="p">:</span>  <span class="v">#2A6CC4</span><span class="p">;</span>
+
+  <span class="c">/* Accent Palette */</span>
+  <span class="k">--brand-accent</span><span class="p">:</span>        <span class="v">#F4A41B</span><span class="p">;</span>
+  <span class="k">--brand-accent-light</span><span class="p">:</span>  <span class="v">#F7BE5A</span><span class="p">;</span>
+  <span class="k">--brand-accent-dark</span><span class="p">:</span>   <span class="v">#C07C0A</span><span class="p">;</span>
+  <span class="k">--brand-accent-tint</span><span class="p">:</span>   <span class="v">#FEF3DC</span><span class="p">;</span>
+
+  <span class="c">/* Neutrals */</span>
+  <span class="k">--neutral-100</span><span class="p">:</span> <span class="v">#FFFFFF</span><span class="p">;</span>
+  <span class="k">--neutral-200</span><span class="p">:</span> <span class="v">#F5F7FA</span><span class="p">;</span>
+  <span class="k">--neutral-300</span><span class="p">:</span> <span class="v">#E8ECF2</span><span class="p">;</span>
+  <span class="k">--neutral-400</span><span class="p">:</span> <span class="v">#C8D0DC</span><span class="p">;</span>
+  <span class="k">--neutral-500</span><span class="p">:</span> <span class="v">#8A97A8</span><span class="p">;</span>
+  <span class="k">--neutral-600</span><span class="p">:</span> <span class="v">#5A6678</span><span class="p">;</span>
+  <span class="k">--neutral-700</span><span class="p">:</span> <span class="v">#3A4455</span><span class="p">;</span>
+  <span class="k">--neutral-800</span><span class="p">:</span> <span class="v">#1E2530</span><span class="p">;</span>
+  <span class="k">--neutral-900</span><span class="p">:</span> <span class="v">#0D1117</span><span class="p">;</span>
+
+  <span class="c">/* Semantic */</span>
+  <span class="k">--color-success</span><span class="p">:</span> <span class="v">#22C55E</span><span class="p">;</span>
+  <span class="k">--color-warning</span><span class="p">:</span> <span class="v">#F59E0B</span><span class="p">;</span>
+  <span class="k">--color-error</span><span class="p">:</span>   <span class="v">#EF4444</span><span class="p">;</span>
+  <span class="k">--color-info</span><span class="p">:</span>    <span class="v">#3B82F6</span><span class="p">;</span>
+
+  <span class="c">/* Typography */</span>
+  <span class="k">--font-heading</span><span class="p">:</span> <span class="v">'Poppins', sans-serif</span><span class="p">;</span>
+  <span class="k">--font-body</span><span class="p">:</span>    <span class="v">'Roboto', sans-serif</span><span class="p">;</span>
+
+  <span class="c">/* Font Sizes */</span>
+  <span class="k">--text-display</span><span class="p">:</span>  <span class="v">56px</span><span class="p">;</span>
+  <span class="k">--text-h1</span><span class="p">:</span>       <span class="v">40px</span><span class="p">;</span>
+  <span class="k">--text-h2</span><span class="p">:</span>       <span class="v">32px</span><span class="p">;</span>
+  <span class="k">--text-h3</span><span class="p">:</span>       <span class="v">24px</span><span class="p">;</span>
+  <span class="k">--text-h4</span><span class="p">:</span>       <span class="v">20px</span><span class="p">;</span>
+  <span class="k">--text-body-lg</span><span class="p">:</span>  <span class="v">18px</span><span class="p">;</span>
+  <span class="k">--text-body</span><span class="p">:</span>     <span class="v">16px</span><span class="p">;</span>
+  <span class="k">--text-body-sm</span><span class="p">:</span>  <span class="v">14px</span><span class="p">;</span>
+  <span class="k">--text-caption</span><span class="p">:</span>  <span class="v">12px</span><span class="p">;</span>
+  <span class="k">--text-label</span><span class="p">:</span>    <span class="v">11px</span><span class="p">;</span>
+
+  <span class="c">/* Spacing */</span>
+  <span class="k">--space-1</span><span class="p">:</span>  <span class="v">4px</span><span class="p">;</span>
+  <span class="k">--space-2</span><span class="p">:</span>  <span class="v">8px</span><span class="p">;</span>
+  <span class="k">--space-3</span><span class="p">:</span>  <span class="v">12px</span><span class="p">;</span>
+  <span class="k">--space-4</span><span class="p">:</span>  <span class="v">16px</span><span class="p">;</span>
+  <span class="k">--space-5</span><span class="p">:</span>  <span class="v">24px</span><span class="p">;</span>
+  <span class="k">--space-6</span><span class="p">:</span>  <span class="v">32px</span><span class="p">;</span>
+  <span class="k">--space-7</span><span class="p">:</span>  <span class="v">48px</span><span class="p">;</span>
+  <span class="k">--space-8</span><span class="p">:</span>  <span class="v">64px</span><span class="p">;</span>
+  <span class="k">--space-9</span><span class="p">:</span>  <span class="v">96px</span><span class="p">;</span>
+
+  <span class="c">/* Border Radius */</span>
+  <span class="k">--radius-sm</span><span class="p">:</span>   <span class="v">4px</span><span class="p">;</span>
+  <span class="k">--radius-md</span><span class="p">:</span>   <span class="v">8px</span><span class="p">;</span>
+  <span class="k">--radius-lg</span><span class="p">:</span>   <span class="v">16px</span><span class="p">;</span>
+  <span class="k">--radius-xl</span><span class="p">:</span>   <span class="v">24px</span><span class="p">;</span>
+  <span class="k">--radius-full</span><span class="p">:</span> <span class="v">9999px</span><span class="p">;</span>
+
+  <span class="c">/* Shadows */</span>
+  <span class="k">--shadow-sm</span><span class="p">:</span>  <span class="v">0 1px 3px rgba(10,46,90,0.08)</span><span class="p">;</span>
+  <span class="k">--shadow-md</span><span class="p">:</span>  <span class="v">0 4px 16px rgba(10,46,90,0.12)</span><span class="p">;</span>
+  <span class="k">--shadow-lg</span><span class="p">:</span>  <span class="v">0 12px 40px rgba(10,46,90,0.16)</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c">/* Google Fonts import */</span>
+<span class="k">@import url</span><span class="p">(</span><span class="v">'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap'</span><span class="p">);</span>
+    </pre>
+  </div>
+
+</div>
+
+<footer>
+  ABN Consultancy Service · Brand Guidelines v1.0 · 2025 · For internal and developer use
+</footer>
+
+</body>
+</html>

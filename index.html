@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABN Consultancy Service – Robust & Effective IT Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ══ BRAND DESIGN TOKENS (from abn-branding-guidelines.html) ══════════ */
+    :root {
+      /* Primary Palette */
+      --brand-primary:       #0A2E5A;
+      --brand-primary-light: #1A4A8A;
+      --brand-primary-dark:  #071D3A;
+      --brand-primary-tint:  #2A6CC4;
+
+      /* Accent Palette */
+      --brand-accent:        #F4A41B;
+      --brand-accent-light:  #F7BE5A;
+      --brand-accent-dark:   #C07C0A;
+      --brand-accent-tint:   #FEF3DC;
+
+      /* Neutrals */
+      --neutral-100: #FFFFFF;
+      --neutral-200: #F5F7FA;
+      --neutral-300: #E8ECF2;
+      --neutral-400: #C8D0DC;
+      --neutral-500: #8A97A8;
+      --neutral-600: #5A6678;
+      --neutral-700: #3A4455;
+      --neutral-800: #1E2530;
+      --neutral-900: #0D1117;
+
+      /* Semantic */
+      --color-success: #22C55E;
+      --color-warning: #F59E0B;
+      --color-error:   #EF4444;
+      --color-info:    #3B82F6;
+
+      /* Typography */
+      --font-heading: 'Poppins', sans-serif;
+      --font-body:    'Roboto', sans-serif;
+
+      /* Spacing */
+      --space-1: 4px;  --space-2: 8px;   --space-3: 12px;
+      --space-4: 16px; --space-5: 24px;  --space-6: 32px;
+      --space-7: 48px; --space-8: 64px;  --space-9: 96px;
+
+      /* Border Radius */
+      --radius-sm:   4px;
+      --radius-md:   8px;
+      --radius-lg:  16px;
+      --radius-xl:  24px;
+      --radius-full: 9999px;
+
+      /* Shadows (navy-tinted per brand guidelines) */
+      --shadow-sm: 0 1px 3px rgba(10,46,90,0.08);
+      --shadow-md: 0 4px 16px rgba(10,46,90,0.12);
+      --shadow-lg: 0 12px 40px rgba(10,46,90,0.16);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6em;
+      color: var(--neutral-600);
+      background: var(--neutral-200);
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      color: var(--brand-primary);
+      line-height: 1.3;
+    }
+    a { text-decoration: none; color: var(--brand-primary-light); transition: color 0.2s; }
+    a:hover { color: var(--brand-accent-dark); }
+    img { max-width: 100%; display: block; }
+
+    /* ── Primary Button (Navy) ────────────────── */
+    .btn-primary {
+      display: inline-block;
+      background: var(--brand-primary);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 10px 26px;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow-md);
+    }
+    .btn-primary:hover {
+      background: var(--brand-primary-light);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-lg);
+      color: #fff;
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    /* ── Accent Button (Amber CTA) ────────────── */
+    .btn-accent {
+      display: inline-block;
+      background: var(--brand-accent);
+      color: var(--neutral-900);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 10px 26px;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 14px rgba(244,164,27,0.35);
+    }
+    .btn-accent:hover {
+      background: var(--brand-accent-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(244,164,27,0.45);
+      color: #fff;
+    }
+    .btn-accent:active { transform: translateY(0); }
+
+    /* ── Outline Button ───────────────────────── */
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--brand-primary);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 9px 24px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--brand-primary);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .btn-outline:hover {
+      background: var(--brand-primary);
+      color: #fff;
+      border-color: var(--brand-primary);
+    }
+
+    /* ── Navigation ───────────────────────────── */
+    nav {
+      background: var(--neutral-100);
+      box-shadow: var(--shadow-sm);
+      position: sticky; top: 0; z-index: 200;
+      border-bottom: 3px solid var(--brand-accent);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .logo { display: flex; align-items: center; text-decoration: none; }
+    .logo img { height: 34px; width: auto; }
+
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-heading);
+      font-size: 13px; font-weight: 600; color: var(--neutral-700);
+      text-transform: uppercase; letter-spacing: 0.04em;
+      text-decoration: none; transition: color 0.2s;
+      position: relative; padding-bottom: 2px;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px;
+      background: var(--brand-accent); transform: scaleX(0); transition: transform 0.2s;
+      transform-origin: left; border-radius: 1px;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--brand-primary); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-phone {
+      font-family: var(--font-heading);
+      font-size: 13px; color: var(--neutral-600); font-weight: 500;
+    }
+    .nav-phone span { color: var(--brand-accent-dark); font-weight: 700; }
+
+    /* ── Hero ─────────────────────────────────── */
+    .hero { display: flex; min-height: 420px; }
+    .hero-left {
+      flex: 0 0 46%;
+      background: linear-gradient(145deg, var(--brand-primary-dark) 0%, var(--brand-primary) 55%, var(--brand-primary-light) 100%);
+      position: relative;
+      padding: 56px 52px 56px 56px;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    /* Amber left accent strip */
+    .hero-left::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
+      background: var(--brand-accent);
+    }
+    /* Subtle pattern overlay */
+    .hero-left::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 80% 20%, rgba(244,164,27,0.08) 0%, transparent 60%);
+    }
+
+    .hero-text { position: relative; z-index: 1; max-width: 400px; }
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: 14px; color: rgba(255,255,255,0.7);
+      font-weight: 400; margin-bottom: 14px; line-height: 1.65;
+    }
+    .hero-heading {
+      font-family: var(--font-heading);
+      font-size: 38px; font-weight: 800; color: #fff;
+      line-height: 1.15; letter-spacing: -0.01em;
+      margin-bottom: 18px;
+    }
+    .hero-heading .accent-word {
+      color: var(--brand-accent);
+    }
+    .hero-desc {
+      font-family: var(--font-body);
+      font-size: 14px; color: rgba(255,255,255,0.65);
+      line-height: 1.75; margin-bottom: 30px;
+    }
+    .hero-read-more {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--brand-accent); font-family: var(--font-heading);
+      font-weight: 600; font-size: 13px;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      text-decoration: none; transition: gap 0.2s;
+    }
+    .hero-read-more::after { content: '→'; font-size: 16px; }
+    .hero-read-more:hover { gap: 12px; color: var(--brand-accent-light); }
+
+    .hero-right {
+      flex: 1;
+      background: url('https://placehold.co/760x420/0A2E5A/2A6CC4?text=IT+Business+Solutions') center/cover no-repeat;
+      position: relative;
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0; width: 40px;
+      background: linear-gradient(to right, var(--brand-primary-dark), transparent);
+    }
+
+    /* ── Warp Background Effect ──────────────── */
+    .warp-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      clip-path: inset(0);
+      container-type: size;
+      perspective: 100px;
+      transform-style: preserve-3d;
+      z-index: 0;
+    }
+    .warp-bg .warp-plane {
+      position: absolute;
+      --grid-col: rgba(255,255,255,0.055);
+      --bsz: 5%;
+      background-image:
+        linear-gradient(var(--grid-col) 0 1px, transparent 1px var(--bsz)),
+        linear-gradient(90deg, var(--grid-col) 0 1px, transparent 1px var(--bsz));
+      background-size: var(--bsz) var(--bsz);
+      background-position: 50% -0.5px, 50% 50%;
+      container-type: inline-size;
+      transform-style: preserve-3d;
+      overflow: hidden;
+    }
+    .warp-bg .warp-plane-top {
+      width: 100cqi; height: 100cqmax;
+      transform-origin: 50% 0%;
+      transform: rotateX(-90deg);
+    }
+    .warp-bg .warp-plane-bottom {
+      top: 100%; width: 100cqi; height: 100cqmax;
+      transform-origin: 50% 0%;
+      transform: rotateX(-90deg);
+    }
+    .warp-bg .warp-plane-left {
+      left: 0; top: 0; width: 100cqh; height: 100cqmax;
+      transform-origin: 0% 0%;
+      transform: rotate(90deg) rotateX(-90deg);
+    }
+    .warp-bg .warp-plane-right {
+      right: 0; top: 0; width: 100cqh; height: 100cqmax;
+      transform-origin: 100% 0%;
+      transform: rotate(-90deg) rotateX(-90deg);
+    }
+    @keyframes warpBeamRise {
+      from { transform: translateX(-50%) translateY(100cqmax); }
+      to   { transform: translateX(-50%) translateY(-100%); }
+    }
+    .warp-beam {
+      position: absolute;
+      top: 0;
+      left: var(--bx);
+      width: var(--bw);
+      aspect-ratio: var(--bar);
+      background: var(--bbg);
+      animation: warpBeamRise var(--bdur) var(--bdel) linear infinite;
+    }
+
+    /* ── Amber accent divider bar ─────────────── */
+    .accent-bar {
+      height: 5px;
+      background: var(--brand-accent);
+    }
+
+    /* ── Section wrappers ─────────────────────── */
+    .section { padding: 72px 28px; }
+    .section-white { background: var(--neutral-100); }
+    .section-bg { background: var(--neutral-200); }
+    .inner { max-width: 1200px; margin: 0 auto; }
+
+    /* Section label (overline) */
+    .section-label {
+      font-family: var(--font-heading);
+      font-size: 11px; font-weight: 700; color: var(--brand-accent-dark);
+      text-transform: uppercase; letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    /* Section heading with amber underline */
+    .section-heading {
+      font-family: var(--font-heading);
+      font-size: 30px; font-weight: 700; color: var(--brand-primary);
+      line-height: 1.2; margin-bottom: 20px;
+      position: relative; padding-bottom: 16px;
+    }
+    .section-heading::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 48px; height: 3px;
+      background: var(--brand-accent);
+      border-radius: 2px;
+    }
+    .section-heading.center { text-align: center; }
+    .section-heading.center::after { left: 50%; transform: translateX(-50%); }
+
+    /* ── About section ────────────────────────── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 56px; align-items: start;
+    }
+    .about-text p {
+      font-family: var(--font-body);
+      font-size: 15px; line-height: 1.8; color: var(--neutral-600); margin-bottom: 16px;
+    }
+    .about-text p:last-of-type { margin-bottom: 28px; }
+
+    /* What we offer panel */
+    .offer-header {
+      background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-light) 100%);
+      padding: 22px 28px;
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+    }
+    .offer-header h3 {
+      font-family: var(--font-heading);
+      font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 6px;
+    }
+    .offer-header p {
+      font-family: var(--font-body);
+      font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.6;
+    }
+
+    /* Services grid */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .service-item {
+      position: relative; overflow: hidden;
+      aspect-ratio: 1 / 0.85; background: #ccc;
+    }
+    .service-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .service-item:hover img { transform: scale(1.06); }
+    .service-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 8px 8px 7px;
+      background: rgba(7,29,58,0.82);
+      color: #fff; font-family: var(--font-heading);
+      font-size: 10px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      text-align: center;
+    }
+
+    /* ── Case Studies ─────────────────────────── */
+    .case-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 56px; align-items: center;
+    }
+    .case-image img {
+      width: 100%; object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+    .case-content .section-label { display: block; margin-bottom: 8px; }
+    .case-content p {
+      font-family: var(--font-body);
+      font-size: 14px; line-height: 1.8; color: var(--neutral-600); margin-bottom: 14px;
+    }
+    .case-item {
+      display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px;
+    }
+    .case-item-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: var(--brand-accent-tint);
+      border: 1px solid rgba(244,164,27,0.3);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--brand-accent-dark); font-size: 16px;
+    }
+    .case-item-title {
+      font-family: var(--font-heading);
+      font-size: 14px; font-weight: 600; color: var(--brand-primary); margin-bottom: 2px;
+    }
+    .case-item-text {
+      font-family: var(--font-body);
+      font-size: 13px; color: var(--neutral-600); line-height: 1.6;
+    }
+
+    /* ── Our Products ─────────────────────────── */
+    .products-row {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 0; box-shadow: var(--shadow-sm);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .product-card {
+      background: var(--neutral-100);
+      border-right: 1px solid var(--neutral-300);
+      padding: 36px 20px 28px;
+      text-align: center;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+      position: relative;
+    }
+    .product-card:last-child { border-right: none; }
+    .product-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+      z-index: 2;
+    }
+    .product-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--brand-accent);
+      opacity: 0; transition: opacity 0.2s;
+      border-radius: 0;
+    }
+    .product-card:hover::before { opacity: 1; }
+
+    .product-icon {
+      width: 60px; height: 60px; margin: 0 auto 18px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--brand-accent-tint);
+      border: 1px solid rgba(244,164,27,0.2);
+      border-radius: var(--radius-md);
+      color: var(--brand-accent-dark); font-size: 26px;
+    }
+    .product-name {
+      font-family: var(--font-heading);
+      font-size: 13px; font-weight: 600; color: var(--brand-primary);
+      line-height: 1.4; text-align: center;
+    }
+
+    /* ── Get In Touch ─────────────────────────── */
+    .cta-section {
+      background: var(--neutral-100);
+      padding: 72px 28px;
+      text-align: center;
+    }
+    .cta-section h2 {
+      font-family: var(--font-body);
+      font-size: 22px; font-weight: 400; color: var(--neutral-600);
+      margin-bottom: 6px;
+    }
+    .cta-section h2 strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 38px; font-weight: 800; font-style: normal;
+      color: var(--brand-primary);
+    }
+
+    .contact-form {
+      max-width: 560px; margin: 36px auto 0;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-input {
+      width: 100%; padding: 12px 16px;
+      border: 1.5px solid var(--neutral-300);
+      background: var(--neutral-200);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body); font-size: 14px; color: var(--neutral-800);
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus {
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px rgba(10,46,90,0.08);
+    }
+    .form-input::placeholder { color: var(--neutral-400); }
+    textarea.form-input { resize: vertical; min-height: 100px; }
+
+    /* ── Footer ───────────────────────────────── */
+    footer {
+      background: var(--brand-primary-dark);
+      padding: 56px 28px 0;
+      color: rgba(255,255,255,0.55);
+    }
+    .footer-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 2fr; gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    /* Footer logo: invert to white on dark bg */
+    .footer-logo-img { height: 30px; width: auto; filter: brightness(0) invert(1); margin-bottom: 16px; }
+    .footer-desc {
+      font-family: var(--font-body);
+      font-size: 13px; line-height: 1.75; color: rgba(255,255,255,0.5); max-width: 260px;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-heading);
+      font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.85);
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--brand-accent);
+      display: inline-block;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-family: var(--font-body);
+      font-size: 13px; color: rgba(255,255,255,0.5);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--brand-accent); }
+
+    .footer-contact-item {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px;
+    }
+    .fc-icon {
+      width: 30px; height: 30px; flex-shrink: 0;
+      background: rgba(244,164,27,0.15);
+      border: 1px solid rgba(244,164,27,0.25);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--brand-accent); font-size: 13px;
+    }
+    .fc-text {
+      font-family: var(--font-body);
+      font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.6;
+    }
+    .fc-text strong {
+      display: block; color: rgba(255,255,255,0.8);
+      font-size: 13px; font-weight: 600; margin-bottom: 1px;
+    }
+
+    .social-icons { display: flex; gap: 10px; margin-top: 20px; }
+    .social-icon {
+      width: 34px; height: 34px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.6);
+      font-family: var(--font-heading);
+      font-size: 13px; font-weight: 700;
+      text-decoration: none; transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .social-icon:hover {
+      background: var(--brand-accent);
+      color: var(--neutral-900);
+      border-color: var(--brand-accent);
+    }
+
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      padding: 18px 0;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy {
+      font-family: var(--font-body);
+      font-size: 12px; color: rgba(255,255,255,0.3);
+    }
+    .footer-copy a { color: var(--brand-accent); }
+
+    /* ── Status indicator ─────────────────────── */
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .status-dot {
+      width: 8px; height: 8px; background: var(--color-success);
+      border-radius: 50%; display: inline-block; margin-right: 6px;
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVIGATION ══════════════════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <!-- Real SVG logo from brand assets -->
+    <a href="#" class="logo">
+      <img src="brand_assets/ABN-consultancy.svg" alt="ABN Consultancy Service" />
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <span class="nav-phone">📞 <span>+61 2 8005 1234</span></span>
+      <a href="#contact" class="btn-accent" style="font-size:12px;padding:8px 18px;">Contact Us</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ════════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <!-- Left: deep navy panel -->
+  <div class="hero-left">
+    <!-- Warp Background -->
+    <div class="warp-bg" aria-hidden="true">
+      <div class="warp-plane warp-plane-top"></div>
+      <div class="warp-plane warp-plane-bottom"></div>
+      <div class="warp-plane warp-plane-left"></div>
+      <div class="warp-plane warp-plane-right"></div>
+    </div>
+    <div class="hero-text">
+      <p class="hero-eyebrow">Expand your business with robust and effective IT solutions.</p>
+      <h1 class="hero-heading">
+        Growth begins<br>
+        <span class="accent-word">today</span>
+      </h1>
+      <p class="hero-desc">We deliver end-to-end technology solutions that drive business performance — from infrastructure and cloud to managed services and bespoke software development.</p>
+      <a href="#about" class="hero-read-more">Read More</a>
+    </div>
+  </div>
+
+  <!-- Right: business image -->
+  <div class="hero-right">
+    <img src="https://placehold.co/760x420/0A2E5A/2A6CC4?text=IT+Business+Solutions" alt="IT Business Solutions" style="width:100%;height:100%;object-fit:cover;display:block;" />
+  </div>
+</section>
+
+<!-- Amber accent bar -->
+<div class="accent-bar"></div>
+
+<!-- ══ ABOUT US + WHAT WE OFFER ════════════════════════════════════════════ -->
+<section class="section section-white" id="about">
+  <div class="inner">
+    <div class="about-grid">
+      <!-- Left: About text -->
+      <div class="about-text">
+        <p class="section-label">About us</p>
+        <h2 class="section-heading">Who We Are</h2>
+        <p>ABN Consultancy Service is a premier IT solutions provider specialising in delivering robust technology services to businesses across Australia. We combine deep technical expertise with strategic insight to help organisations navigate complex IT challenges.</p>
+        <p>Our team of certified professionals has extensive experience across enterprise infrastructure, cloud computing, cybersecurity, and custom software development. We partner with industry-leading technology vendors to deliver solutions that are both innovative and reliable.</p>
+        <p>At ABN, we understand that every business is unique. That's why we take a consultative approach — working closely with our clients to understand their goals and design tailored solutions that deliver measurable results.</p>
+        <a href="#contact" class="btn-accent">Get In Touch</a>
+      </div>
+
+      <!-- Right: What we offer panel + service grid -->
+      <div id="solutions">
+        <div class="offer-header">
+          <h3>What we offer</h3>
+          <p>We offer effective and ready solutions for the following domains:</p>
+        </div>
+        <div class="services-grid">
+          <div class="service-item">
+            <img src="https://placehold.co/200x170/071D3A/2A6CC4?text=IT+Support" alt="IT Support" />
+            <div class="service-caption">IT Support</div>
+          </div>
+          <div class="service-item">
+            <img src="https://placehold.co/200x170/0A2E5A/4A7AB5?text=Cloud+Services" alt="Cloud Services" />
+            <div class="service-caption">Cloud Services</div>
+          </div>
+          <div class="service-item">
+            <img src="https://placehold.co/200x170/0E3668/5080B0?text=Networking" alt="Networking" />
+            <div class="service-caption">Networking</div>
+          </div>
+          <div class="service-item">
+            <img src="https://placehold.co/200x170/122040/3A6090?text=Security" alt="Cybersecurity" />
+            <div class="service-caption">Cybersecurity</div>
+          </div>
+          <div class="service-item">
+            <img src="https://placehold.co/200x170/0C2848/406888?text=Data+Mgmt" alt="Data Management" />
+            <div class="service-caption">Data Management</div>
+          </div>
+          <div class="service-item">
+            <img src="https://placehold.co/200x170/0A2A50/3C6494?text=Software+Dev" alt="Software Dev" />
+            <div class="service-caption">Software Dev</div>
+          </div>
+          <div class="service-item">
+            <img src="https://placehold.co/200x170/0E3060/487098?text=Consulting" alt="IT Consulting" />
+            <div class="service-caption">IT Consulting</div>
+          </div>
+          <div class="service-item">
+            <img src="https://placehold.co/200x170/102A4C/3A6090?text=Training" alt="Training" />
+            <div class="service-caption">Training</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CASE STUDIES ════════════════════════════════════════════════════════ -->
+<section class="section section-bg" id="projects">
+  <div class="inner">
+    <div class="case-grid">
+      <div class="case-image">
+        <img src="https://placehold.co/560x400/0A2E5A/2A6CC4?text=Business+Professionals" alt="Case Studies" />
+      </div>
+      <div class="case-content">
+        <span class="section-label">Success Stories</span>
+        <h2 class="section-heading" style="margin-top:8px;">Case Studies</h2>
+        <p>Our track record speaks for itself. From small businesses to large enterprises, we have successfully delivered transformative IT solutions that drive real business value.</p>
+
+        <div class="case-item">
+          <div class="case-item-icon">📊</div>
+          <div>
+            <div class="case-item-title">Enterprise Cloud Migration</div>
+            <div class="case-item-text">Migrated a 500+ employee firm to cloud infrastructure, reducing IT costs by 35% and improving system uptime to 99.9%.</div>
+          </div>
+        </div>
+        <div class="case-item">
+          <div class="case-item-icon">🔒</div>
+          <div>
+            <div class="case-item-title">Cybersecurity Overhaul</div>
+            <div class="case-item-text">Implemented a comprehensive security framework for a financial services company, achieving full regulatory compliance.</div>
+          </div>
+        </div>
+        <div class="case-item">
+          <div class="case-item-icon">⚙️</div>
+          <div>
+            <div class="case-item-title">Custom ERP Implementation</div>
+            <div class="case-item-text">Developed and deployed a bespoke ERP system that streamlined operations and cut processing time by 60%.</div>
+          </div>
+        </div>
+        <br />
+        <a href="#contact" class="btn-outline">View All Projects</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ OUR PRODUCTS ════════════════════════════════════════════════════════ -->
+<section class="section section-white">
+  <div class="inner">
+    <div style="text-align:center;margin-bottom:44px;">
+      <p class="section-label" style="text-align:center;">What We Build</p>
+      <h2 class="section-heading center">Our Products</h2>
+    </div>
+
+    <div class="products-row">
+      <div class="product-card">
+        <div class="product-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="4" width="22" height="16" rx="1" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M9 24h10M14 20v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M7 9h14M7 13h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="product-name">Field Management System</div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="10" r="5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M5 24c0-4.418 4.03-8 9-8s9 3.582 9 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M18 15l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="product-name">User Gate</div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M14 4C9.582 4 6 7.582 6 12c0 6 8 14 8 14s8-8 8-14c0-4.418-3.582-8-8-8z" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <div class="product-name">Asset Tracking System</div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 4h10l4 4v16H7V4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M17 4v4h4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M10 13h8M10 17h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="product-name">Document Tracking Application</div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 24V12L14 5l10 7v12H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M10 24v-8h8v8" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="product-name">Warehouse Management System</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GET IN TOUCH ════════════════════════════════════════════════════════ -->
+<section class="cta-section" id="contact">
+  <div class="inner">
+    <h2>Are you looking for reliable solutions?<strong>Get in touch!</strong></h2>
+    <form class="contact-form" onsubmit="return false;">
+      <div class="form-row">
+        <input type="text" class="form-input" placeholder="Your Name" />
+        <input type="email" class="form-input" placeholder="Your Email" />
+      </div>
+      <input type="text" class="form-input" placeholder="Subject" />
+      <textarea class="form-input" placeholder="Your Message"></textarea>
+      <div style="text-align:left;">
+        <button type="submit" class="btn-accent" style="padding:12px 32px;font-size:13px;">Send Message</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══════════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <!-- Brand -->
+    <div>
+      <img src="brand_assets/ABN-consultancy.svg" alt="ABN Consultancy Service" class="footer-logo-img" />
+      <p class="footer-desc">Delivering robust and effective IT solutions that help businesses grow, operate efficiently, and stay secure.</p>
+      <div class="social-icons">
+        <a href="#" class="social-icon" title="Facebook">f</a>
+        <a href="#" class="social-icon" title="LinkedIn">in</a>
+        <a href="#" class="social-icon" title="Twitter">𝕏</a>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Solutions</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="#">Our Products</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <div class="footer-col-title">Contact Us</div>
+      <div class="footer-contact-item">
+        <div class="fc-icon">📍</div>
+        <div class="fc-text">
+          <strong>Address</strong>
+          Level 2, 123 Business Street<br />
+          Sydney NSW 2000, Australia
+        </div>
+      </div>
+      <div class="footer-contact-item">
+        <div class="fc-icon">📞</div>
+        <div class="fc-text">
+          <strong>Phone</strong>
+          +61 2 8005 1234<br />
+          +61 2 8005 5678
+        </div>
+      </div>
+      <div class="footer-contact-item">
+        <div class="fc-icon">✉</div>
+        <div class="fc-text">
+          <strong>Email</strong>
+          info@abnconsultancyservice.com
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2024 <a href="#">ABN Consultancy Service</a>. All rights reserved.</p>
+    <div style="display:flex;align-items:center;">
+      <span class="status-dot"></span>
+      <span class="footer-copy">All systems operational</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── Warp Background — beam factory ─────────────────────────────────────── */
+(function initWarpBg() {
+  var BEAMS   = 3;   // beams per side
+  var SZ      = 5;   // beam width as % of plane
+  var DUR     = 3;   // animation duration (seconds)
+  var D_MIN   = 0;   // min delay
+  var D_MAX   = 3;   // max delay
+  var cells   = Math.floor(100 / SZ);
+  var step    = cells / BEAMS;
+
+  function beamDefs() {
+    return Array.from({ length: BEAMS }, function (_, i) {
+      return {
+        x:     Math.floor(i * step),
+        delay: Math.random() * (D_MAX - D_MIN) + D_MIN
+      };
+    });
+  }
+
+  function addBeams(plane) {
+    beamDefs().forEach(function (def) {
+      var b   = document.createElement('div');
+      b.className = 'warp-beam';
+      var hue = Math.floor(Math.random() * 360);
+      var ar  = Math.floor(Math.random() * 10) + 1;
+      b.style.setProperty('--bx',   def.x * SZ + '%');
+      b.style.setProperty('--bw',   SZ + '%');
+      b.style.setProperty('--bar',  '1 / ' + ar);
+      b.style.setProperty('--bbg',  'linear-gradient(hsl(' + hue + ' 80% 60%), transparent)');
+      b.style.setProperty('--bdur', DUR + 's');
+      b.style.setProperty('--bdel', def.delay.toFixed(2) + 's');
+      plane.appendChild(b);
+    });
+  }
+
+  document.querySelectorAll('.warp-bg .warp-plane').forEach(addBeams);
+})();
+</script>
+
+</body>
+</html>
