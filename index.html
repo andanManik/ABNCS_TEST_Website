@@ -9,28 +9,28 @@
   <style>
     /* ══ BRAND DESIGN TOKENS (from abn-branding-guidelines.html) ══════════ */
     :root {
-      /* Primary Palette */
-      --brand-primary:       #0A2E5A;
-      --brand-primary-light: #1A4A8A;
-      --brand-primary-dark:  #071D3A;
-      --brand-primary-tint:  #2A6CC4;
+      /* Primary Palette — Royal Blue */
+      --brand-primary:       #1A56DB;
+      --brand-primary-light: #2563EB;
+      --brand-primary-dark:  #0D2D8A;
+      --brand-primary-tint:  #DBEAFE;
 
-      /* Accent Palette */
-      --brand-accent:        #F4A41B;
-      --brand-accent-light:  #F7BE5A;
-      --brand-accent-dark:   #C07C0A;
-      --brand-accent-tint:   #FEF3DC;
+      /* Accent Palette — Vibrant Golden Yellow */
+      --brand-accent:        #F5C500;
+      --brand-accent-light:  #FCD34D;
+      --brand-accent-dark:   #C49B00;
+      --brand-accent-tint:   #FEFCE8;
 
       /* Neutrals */
       --neutral-100: #FFFFFF;
-      --neutral-200: #F5F7FA;
-      --neutral-300: #E8ECF2;
-      --neutral-400: #C8D0DC;
-      --neutral-500: #8A97A8;
-      --neutral-600: #5A6678;
-      --neutral-700: #3A4455;
-      --neutral-800: #1E2530;
-      --neutral-900: #0D1117;
+      --neutral-200: #F8FAFC;
+      --neutral-300: #E2E8F0;
+      --neutral-400: #CBD5E1;
+      --neutral-500: #94A3B8;
+      --neutral-600: #4B5563;
+      --neutral-700: #374151;
+      --neutral-800: #1F2937;
+      --neutral-900: #111827;
 
       /* Semantic */
       --color-success: #22C55E;
@@ -54,10 +54,10 @@
       --radius-xl:  24px;
       --radius-full: 9999px;
 
-      /* Shadows (navy-tinted per brand guidelines) */
-      --shadow-sm: 0 1px 3px rgba(10,46,90,0.08);
-      --shadow-md: 0 4px 16px rgba(10,46,90,0.12);
-      --shadow-lg: 0 12px 40px rgba(10,46,90,0.16);
+      /* Shadows (blue-tinted) */
+      --shadow-sm: 0 1px 3px rgba(26,86,219,0.08);
+      --shadow-md: 0 4px 16px rgba(26,86,219,0.12);
+      --shadow-lg: 0 12px 40px rgba(26,86,219,0.16);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -72,7 +72,7 @@
     }
     h1, h2, h3, h4, h5, h6 {
       font-family: var(--font-heading);
-      color: var(--brand-primary);
+      color: #111827;
       line-height: 1.3;
     }
     a { text-decoration: none; color: var(--brand-primary-light); transition: color 0.2s; }
@@ -119,12 +119,12 @@
       border: none;
       cursor: pointer;
       transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-      box-shadow: 0 4px 14px rgba(244,164,27,0.35);
+      box-shadow: 0 4px 14px rgba(245,197,0,0.35);
     }
     .btn-accent:hover {
       background: var(--brand-accent-dark);
       transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(244,164,27,0.45);
+      box-shadow: 0 6px 20px rgba(245,197,0,0.45);
       color: #fff;
     }
     .btn-accent:active { transform: translateY(0); }
@@ -209,7 +209,7 @@
     .hero-left::after {
       content: '';
       position: absolute; inset: 0;
-      background: radial-gradient(ellipse at 80% 20%, rgba(244,164,27,0.08) 0%, transparent 60%);
+      background: radial-gradient(ellipse at 80% 20%, rgba(245,197,0,0.10) 0%, transparent 60%);
     }
 
     .hero-text { position: relative; z-index: 1; max-width: 400px; }
@@ -244,7 +244,7 @@
 
     .hero-right {
       flex: 1;
-      background: url('https://placehold.co/760x420/0A2E5A/2A6CC4?text=IT+Business+Solutions') center/cover no-repeat;
+      background: url('https://placehold.co/760x420/1A56DB/FCD34D?text=IT+Business+Solutions') center/cover no-repeat;
       position: relative;
     }
     .hero-right::before {
@@ -335,7 +335,7 @@
     /* Section heading with amber underline */
     .section-heading {
       font-family: var(--font-heading);
-      font-size: 30px; font-weight: 700; color: var(--brand-primary);
+      font-size: 30px; font-weight: 700; color: #111827;
       line-height: 1.2; margin-bottom: 20px;
       position: relative; padding-bottom: 16px;
     }
@@ -394,7 +394,7 @@
     .service-caption {
       position: absolute; bottom: 0; left: 0; right: 0;
       padding: 8px 8px 7px;
-      background: rgba(7,29,58,0.82);
+      background: rgba(13,45,138,0.85);
       color: #fff; font-family: var(--font-heading);
       font-size: 10px; font-weight: 600;
       text-transform: uppercase; letter-spacing: 0.06em;
@@ -422,14 +422,14 @@
     .case-item-icon {
       width: 36px; height: 36px; flex-shrink: 0;
       background: var(--brand-accent-tint);
-      border: 1px solid rgba(244,164,27,0.3);
+      border: 1px solid rgba(245,197,0,0.35);
       border-radius: var(--radius-sm);
       display: flex; align-items: center; justify-content: center;
       color: var(--brand-accent-dark); font-size: 16px;
     }
     .case-item-title {
       font-family: var(--font-heading);
-      font-size: 14px; font-weight: 600; color: var(--brand-primary); margin-bottom: 2px;
+      font-size: 14px; font-weight: 600; color: #111827; margin-bottom: 2px;
     }
     .case-item-text {
       font-family: var(--font-body);
@@ -470,13 +470,13 @@
       width: 60px; height: 60px; margin: 0 auto 18px;
       display: flex; align-items: center; justify-content: center;
       background: var(--brand-accent-tint);
-      border: 1px solid rgba(244,164,27,0.2);
+      border: 1px solid rgba(245,197,0,0.3);
       border-radius: var(--radius-md);
       color: var(--brand-accent-dark); font-size: 26px;
     }
     .product-name {
       font-family: var(--font-heading);
-      font-size: 13px; font-weight: 600; color: var(--brand-primary);
+      font-size: 13px; font-weight: 600; color: #111827;
       line-height: 1.4; text-align: center;
     }
 
@@ -495,7 +495,7 @@
       display: block;
       font-family: var(--font-heading);
       font-size: 38px; font-weight: 800; font-style: normal;
-      color: var(--brand-primary);
+      color: #111827;
     }
 
     .contact-form {
@@ -513,7 +513,7 @@
     }
     .form-input:focus {
       border-color: var(--brand-primary);
-      box-shadow: 0 0 0 3px rgba(10,46,90,0.08);
+      box-shadow: 0 0 0 3px rgba(26,86,219,0.12);
     }
     .form-input::placeholder { color: var(--neutral-400); }
     textarea.form-input { resize: vertical; min-height: 100px; }
@@ -558,8 +558,8 @@
     }
     .fc-icon {
       width: 30px; height: 30px; flex-shrink: 0;
-      background: rgba(244,164,27,0.15);
-      border: 1px solid rgba(244,164,27,0.25);
+      background: rgba(245,197,0,0.15);
+      border: 1px solid rgba(245,197,0,0.28);
       border-radius: var(--radius-sm);
       display: flex; align-items: center; justify-content: center;
       color: var(--brand-accent); font-size: 13px;
@@ -659,7 +659,7 @@
 
   <!-- Right: business image -->
   <div class="hero-right">
-    <img src="https://placehold.co/760x420/0A2E5A/2A6CC4?text=IT+Business+Solutions" alt="IT Business Solutions" style="width:100%;height:100%;object-fit:cover;display:block;" />
+    <img src="https://placehold.co/760x420/1A56DB/DBEAFE?text=IT+Business+Solutions" alt="IT Business Solutions" style="width:100%;height:100%;object-fit:cover;display:block;" />
   </div>
 </section>
 
@@ -688,35 +688,35 @@
         </div>
         <div class="services-grid">
           <div class="service-item">
-            <img src="https://placehold.co/200x170/071D3A/2A6CC4?text=IT+Support" alt="IT Support" />
+            <img src="https://placehold.co/200x170/0D2D8A/DBEAFE?text=IT+Support" alt="IT Support" />
             <div class="service-caption">IT Support</div>
           </div>
           <div class="service-item">
-            <img src="https://placehold.co/200x170/0A2E5A/4A7AB5?text=Cloud+Services" alt="Cloud Services" />
+            <img src="https://placehold.co/200x170/1A56DB/BFDBFE?text=Cloud+Services" alt="Cloud Services" />
             <div class="service-caption">Cloud Services</div>
           </div>
           <div class="service-item">
-            <img src="https://placehold.co/200x170/0E3668/5080B0?text=Networking" alt="Networking" />
+            <img src="https://placehold.co/200x170/2563EB/DBEAFE?text=Networking" alt="Networking" />
             <div class="service-caption">Networking</div>
           </div>
           <div class="service-item">
-            <img src="https://placehold.co/200x170/122040/3A6090?text=Security" alt="Cybersecurity" />
+            <img src="https://placehold.co/200x170/0D2D8A/93C5FD?text=Security" alt="Cybersecurity" />
             <div class="service-caption">Cybersecurity</div>
           </div>
           <div class="service-item">
-            <img src="https://placehold.co/200x170/0C2848/406888?text=Data+Mgmt" alt="Data Management" />
+            <img src="https://placehold.co/200x170/1A56DB/FCD34D?text=Data+Mgmt" alt="Data Management" />
             <div class="service-caption">Data Management</div>
           </div>
           <div class="service-item">
-            <img src="https://placehold.co/200x170/0A2A50/3C6494?text=Software+Dev" alt="Software Dev" />
+            <img src="https://placehold.co/200x170/2563EB/FCD34D?text=Software+Dev" alt="Software Dev" />
             <div class="service-caption">Software Dev</div>
           </div>
           <div class="service-item">
-            <img src="https://placehold.co/200x170/0E3060/487098?text=Consulting" alt="IT Consulting" />
+            <img src="https://placehold.co/200x170/0D2D8A/BFDBFE?text=Consulting" alt="IT Consulting" />
             <div class="service-caption">IT Consulting</div>
           </div>
           <div class="service-item">
-            <img src="https://placehold.co/200x170/102A4C/3A6090?text=Training" alt="Training" />
+            <img src="https://placehold.co/200x170/1A56DB/FCD34D?text=Training" alt="Training" />
             <div class="service-caption">Training</div>
           </div>
         </div>
@@ -730,7 +730,7 @@
   <div class="inner">
     <div class="case-grid">
       <div class="case-image">
-        <img src="https://placehold.co/560x400/0A2E5A/2A6CC4?text=Business+Professionals" alt="Case Studies" />
+        <img src="https://placehold.co/560x400/1A56DB/FCD34D?text=Business+Professionals" alt="Case Studies" />
       </div>
       <div class="case-content">
         <span class="section-label">Success Stories</span>
@@ -932,7 +932,7 @@
     beamDefs().forEach(function (def) {
       var b   = document.createElement('div');
       b.className = 'warp-beam';
-      var hue = Math.floor(Math.random() * 360);
+      var hue = Math.floor(Math.random() * 25) + 42; /* 42–67 = yellow/amber/gold */
       var ar  = Math.floor(Math.random() * 10) + 1;
       b.style.setProperty('--bx',   def.x * SZ + '%');
       b.style.setProperty('--bw',   SZ + '%');
